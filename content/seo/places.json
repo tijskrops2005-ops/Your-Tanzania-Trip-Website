@@ -96,8 +96,9 @@
     "description": "Pangani, a sleepy coastal town south of Tanga: quiet mainland beaches, Arab and European architecture, snorkelling, diving, kayaking and dhow trips."
   },
   "/national-parks/mount-kilimanjaro/": {
-    "title": "Climbing Mount Kilimanjaro: What to Expect | Your Tanzania Trip",
-    "description": "Before you climb Kilimanjaro: no climbing experience needed, a new vegetation zone every day and a half, altitude, training and gear. We plan it with you."
+    "title": "Mount Kilimanjaro: Height, Routes and Facts | Your Tanzania Trip",
+    "description": "Mount Kilimanjaro is 5,895 metres high, the highest mountain in Africa: the routes to the top, its climate zones, the best time to climb and how to prepare.",
+    "linkText": "Mount Kilimanjaro: height, routes and facts"
   },
   "/national-parks/lake-natron/": {
     "title": "Lake Natron: Flamingos and Ol Doinyo Lengai | Your Tanzania Trip",
@@ -288,8 +289,9 @@
     "description": "How we and our local partner in Arusha travel responsibly: solar-powered lodges on request, fair pay and gear for Kilimanjaro porters, first-aid trained crew."
   },
   "/practical-information/when-to-visit-tanzania/": {
-    "title": "When to Visit Tanzania: Seasons Explained | Your Tanzania Trip",
-    "description": "When to go to Tanzania: June to October for dry-season game viewing and river crossings, December to February for calving, and quieter green months between."
+    "title": "Best Time to Visit Tanzania, Month by Month | Your Tanzania Trip",
+    "description": "When to go to Tanzania: June to October for dry-season game viewing and river crossings, December to February for calving, and quieter green months between.",
+    "linkText": "Best time to visit Tanzania, month by month"
   },
   "/practical-information/tanzania-travel-advice/": {
     "title": "Tanzania Travel Advice: Safety and Visas | Your Tanzania Trip",

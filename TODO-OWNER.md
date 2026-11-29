@@ -97,6 +97,20 @@ Status: 2026-10-27. Everything the site needs is filled in; there are no placeho
 - [ ] Optional: a direct share link from Baraka's Google Business Profile, to replace the Maps link.
 - [ ] Social media URLs once the accounts exist.
 
+## SEO from the competitor data, 2026-11-29
+
+Source: Semrush exports of Tanzania Specialist (NL), Makasa Tanzania (NL) and Altezza Travel (US), November 2026.
+
+Done:
+- Topic clusters (`src/lib/seo-links.js`): every park page, Kilimanjaro, Zanzibar, migration, planning and practical page now links to its guides, and every guide links back to its main page and to related articles. Pages without any internal link: 86 → 1 (newsletter, linked in the footer).
+- /blog/ lists every older article by topic (about 70 were linked from nowhere); /tanzania-travel/ and /activities/ list all 42 trips and 80 activities as plain links (the cards beyond 15 only loaded with JavaScript).
+- Titles: 40 blog titles cleaned up or aimed at what people search ("Kilimanjaro routes", "cost to climb Kilimanjaro", "Mount Kilimanjaro height", "best time to visit Tanzania", "Tanzania currency", "Tanzanian food"); old brand name removed from one description (`content/seo/blog.json`, `content/seo/places.json`).
+- /safari-and-zanzibar/ extended (days per part, which coast, flights and luggage, seven questions with FAQ data): the safari-and-Zanzibar combination brings Tanzania Specialist the most commercial visitors.
+
+For you (decision):
+- [ ] **Duplicate pages competing for the same search:** /tanzania-travel/private-tours/ vs /tanzania-safari/, /exceptional-travel-tanzania/ vs /diamond-luxury/, /adventure-trips-tanzania/ vs /tanzania-travel/adventure/, and the blog pairs money-tanzania / tanzania-money-and-cards, tanzania-safe / tanzania-safety-tips, tanzania-visa-information-and-advice / tanzania-visa-guide / the visa page. Advice: merge each pair into one page with a 301.
+- [ ] **Dutch version:** the Dutch market is where the volume is (Tanzania Specialist ~19,600 visits a month); best pages there: park pages, the safari page, an 11-day safari + Zanzibar trip, visa, best time to travel, weather.
+
 ## SEO, 2026-11-24
 
 Done:

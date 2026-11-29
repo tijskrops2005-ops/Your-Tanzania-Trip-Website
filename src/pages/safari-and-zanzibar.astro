@@ -12,6 +12,7 @@ const days = html => Number((html.match(/(\d+)\s*Days?/i) || [])[1] || 99);
 const cards = ids.map(id => facets.items[String(id)]).filter(Boolean).sort((a, b) => days(a) - days(b));
 const wa = `https://wa.me/${tokens.company.whatsapp.replace(/\D/g, '')}`;
 const site = 'https://yourtanzaniatrip.com';
+const faqLd = () => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const page = {
   slug: 'safari-and-zanzibar', path: '/safari-and-zanzibar/',
   title: 'Tanzania Safari and Zanzibar Trips | Your Tanzania Trip',
@@ -33,8 +34,24 @@ const steps = [
 const faqs = [
   ['How many days do I need for a safari and Zanzibar?', 'Eleven days is a comfortable minimum: about six days on safari and four or five on the island. With two weeks or more you can add the southern Serengeti or more beach time.'],
   ['When is the best time to combine them?', 'June to October is dry in the parks and sunny on the coast. January and February are also good, with calving season in the southern Serengeti. April and May bring the long rains.'],
+  ['How do I get from the safari to Zanzibar?', 'By domestic flight: from Arusha or Kilimanjaro Airport, or straight from an airstrip in the Serengeti or at Lake Manyara. The flight takes about one to two hours, sometimes with a stop. We book the flight and the transfers, so the connections work.'],
+  ['How much luggage can I take on the flight?', 'Domestic airlines usually allow around 15 to 20 kg per person, in a soft bag. We tell you the exact limit of your flight when we book it.'],
+  ['Where should I stay on Zanzibar?', 'The north coast (Nungwi and Kendwa) has little tide, so you can swim at most times of day. The east coast (Paje, Jambiani, Michamvi) is quieter, with wide beaches and a big difference between low and high tide. Many travellers add one night in Stone Town.'],
+  ['Can I add Kilimanjaro as well?', 'Yes. Some travellers climb Kilimanjaro first, then go on safari and end on the beach. That takes about two and a half to three weeks in total.'],
   ['Can I change the route?', 'Yes. Every itinerary on this page is a starting point. Tell us your dates and wishes and we send you a personal proposal, free and without obligation.'],
 ];
+const coasts = [
+  ['North coast: Nungwi and Kendwa', 'Little tide, so you can swim most of the day. Livelier, with restaurants and sunsets over the sea.', '/blog/nungwi-and-kendwa/'],
+  ['East coast: Paje, Jambiani, Michamvi', 'Wide, quiet beaches and village life. The sea retreats far at low tide; Paje is known for kitesurfing.', '/blog/jambiani/'],
+  ['Northeast: Matemwe and Kiwengwa', 'Close to Mnemba Atoll for snorkelling and diving, with quieter beaches.', '/blog/mnemba-atoll-snorkelling/'],
+  ['Stone Town', 'One night in the old town: narrow streets, the Forodhani night market and a spice tour nearby.', '/blog/stone-town-walking-guide/'],
+];
+const splits = [
+  ['11 to 12 days', 'About 6 days on safari (Tarangire, Serengeti, Ngorongoro) and 4 to 5 nights on Zanzibar.'],
+  ['About 2 weeks', '7 to 8 days on safari, with more time in the Serengeti, and a week on the island, including Stone Town.'],
+  ['3 weeks', 'Add the migration area, the south or a Kilimanjaro climb, and still have a full week on the beach.'],
+];
+page.ldJson.push(faqLd());
 ---
 <BaseLayout page={page}>
   <main class="ytt-care">
@@ -49,9 +66,17 @@ const faqs = [
     </section>
 
     <section class="ytt-care-block">
-      <h2>How a safari and Zanzibar trip works</h2>
+      <h2>How a Tanzania safari and Zanzibar trip works</h2>
       <ul class="ytt-care-list">
         {steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="ytt-care-block">
+      <h2>How many days for safari and beach?</h2>
+      <p class="ytt-care-sub">A rough split that works for most travellers. We adjust it to your dates and to the season.</p>
+      <ul class="ytt-care-list">
+        {splits.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
       </ul>
     </section>
 
@@ -59,6 +84,15 @@ const faqs = [
       <h2>Sample itineraries</h2>
       <p class="ytt-care-sub">From 11 to 18 days. Each one is private and can be adjusted to your dates, budget and pace.</p>
       <div class="flex flex-col gap-y-5 ytt-sz-cards" set:html={cards.join('\n')} />
+    </section>
+
+    <section class="ytt-care-block">
+      <h2>Which part of Zanzibar suits you?</h2>
+      <p class="ytt-care-sub">After a safari most travellers want calm water and a quiet room. Where you stay on the island makes a real difference.</p>
+      <ul class="ytt-care-list">
+        {coasts.map(([t, d, href]) => <li><h3>{t}</h3><p>{d} <a href={href}>Read more</a></p></li>)}
+      </ul>
+      <p class="ytt-care-more">The parks and the island share the same dry months: June to October, and December to February. See the <a href="/practical-information/when-to-visit-tanzania/">best time to visit Tanzania</a> and <a href="/blog/zanzibar-weather-by-month/">Zanzibar weather by month</a>.</p>
     </section>
 
     <section class="ytt-care-block">

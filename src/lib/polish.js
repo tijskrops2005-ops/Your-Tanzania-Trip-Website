@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
+import { seoLinks, seoLinksCss } from './seo-links.js';
 
 // ---------------------------------------------------------------------------------------------
 // 0. SEO (2026-11-24): own titles, descriptions and trip names (content/seo/*.json), category pages.
@@ -515,7 +516,7 @@ export function polishBody(html, page, tokens) {
   html = rewritePartner(html);
   html = rewriteContacts(html, tokens);
   for (const [re, to] of PROMISES) html = html.replace(re, to);
-  return shortName(rewriteReviews(uspIcons(seoBody(fixCapsHeadings(html), page)), tokens));
+  return seoLinks(shortName(rewriteReviews(uspIcons(seoBody(fixCapsHeadings(html), page)), tokens)), page);
 }
 export function polishChrome(html, tokens, part) {
   html = part === 'footer' ? polishFooter(html) : polishHeader(html);
@@ -642,7 +643,7 @@ export function polishText(text, tokens) {
 // ---------------------------------------------------------------------------------------------
 // Styles (forest #183e35 / ivory / gold / Inter, see redesign.js). Only transform and opacity animate.
 // ---------------------------------------------------------------------------------------------
-export const polishCss = `
+export const polishCss = seoLinksCss + `
 /* ===== Polish 2026-11-23 ===== */
 /* Navigation: dropdown arrows always visible, one type style for every menu item */
 .js-header #menu-header-primary .menu-toggle--icon-down,.js-header #menu-header-primary .menu-toggle--icon-up{background-color:currentColor!important;color:var(--ytt-forest)!important;width:16px;height:16px;margin-left:4px;top:0!important;vertical-align:-3px}
