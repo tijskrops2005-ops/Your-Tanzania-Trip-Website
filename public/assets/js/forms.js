@@ -1,10 +1,13 @@
 // Form submissions for the static site (there is no WordPress backend behind the Gravity Forms markup).
-// Every form posts its fields as JSON to window.YTT_FORMS.endpoint (set in BaseLayout from
-// docs/brand-tokens.json). Without an endpoint, or when the request fails, the visitor's e-mail app
-// opens with the filled-in request addressed to the company e-mail address, so a request never gets lost.
+// Every form posts its fields as JSON, first to window.YTT_FORMS.api (our own delivery,
+// api/trip-request.js), then to window.YTT_FORMS.endpoint (FormSubmit); both are set in BaseLayout
+// from docs/brand-tokens.json. When neither delivers, the visitor's e-mail app opens with the
+// filled-in request addressed to the company e-mail address, so a request never gets lost.
 (function () {
   var cfg = window.YTT_FORMS || {};
   var endpoint = cfg.endpoint && cfg.endpoint.indexOf("[" + "FILL") === -1 ? cfg.endpoint : "";
+  var api = cfg.api || "";
+  var loadedAt = Date.now();
   var email = cfg.email || "";
   var SKIP = /^(gform_ajax|is_submit|gform_submit|gform_unique_id|state_|gform_target_page|gform_source_page|gform_field_values|version_hash|honeypot|input_\d+_honeypot)/;
 
@@ -149,23 +152,47 @@
     return "Hello,\n\nThank you for your trip request to Your Tanzania Trip. We have received your wishes and will look at them carefully.\n\nWhat happens next:\n1. We review your dates, travel style and wishes together with our local partner in Arusha, Baraka and his team.\n2. We contact you personally as soon as possible, with a few questions or a first proposal.\n3. Together we adjust the route, accommodation and price until it fits you. Only then do you decide.\n\nYour request is free and without obligation. Your details are used only to prepare your proposal and are never shared with third parties for marketing.\n\nWould you like to add something, such as flight times or special wishes? Simply reply to this e-mail." + SIGN;
   }
 
+  function thanks(form) {
+    message(form, "<h3>Thank you</h3><p>We have received your request and will get back to you personally as soon as possible. A confirmation is on its way to your inbox. Want to add something? E-mail <a href=\"mailto:" + email + "\">" + email + "</a>.</p>");
+  }
+
+  function postJson(url, payload) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
+      // Both services answer 200 with success "false" when nothing was delivered (FormSubmit does so
+      // while the address is not activated yet): treat that as a failure, never as thanks.
+      .then(function (j) { if (j && String(j.success) === "false") throw new Error(j.message || "not sent"); });
+  }
+
+  // 1. Our own delivery (api/trip-request.js): the customer gets a confirmation with their request
+  //    from our own address, and we get the same e-mail with the customer as reply address.
+  function sendOwn(form, data) {
+    if (!api) return Promise.reject(new Error("no api"));
+    var trap = form.querySelector(".gfield--type-honeypot input, input[name*='honeypot']");
+    return postJson(api, { form: form.id, title: subjectFor(form), page: location.href, fields: data, hp: trap ? trap.value : "", elapsed: Date.now() - loadedAt });
+  }
+
+  // 2. FormSubmit, the delivery used until 2026-12: _subject/_template/_replyto are delivery hints,
+  //    the rest is the message. Still used when our own delivery is not available.
+  function sendFormSubmit(form, subject, data) {
+    if (!endpoint) return Promise.reject(new Error("no endpoint"));
+    var replyTo = Object.keys(data).filter(function (k) { return /mail/i.test(k); }).map(function (k) { return data[k]; })[0] || "";
+    var payload = Object.assign({ _subject: subject, _template: "table", _replyto: replyTo, _captcha: "false", page: location.href }, data);
+    if (replyTo) { payload.email = replyTo; payload._autoresponse = autoresponse(form); }
+    return postJson(endpoint, payload);
+  }
+
   function send(form) {
     if (!validate(form)) return;
     var subject = subjectFor(form);
     var data = collect(form);
-    if (!endpoint) return fallback(form, subject, data);
-    // FormSubmit-style endpoint: _subject/_template/_replyto are delivery hints, the rest is the message.
-    var replyTo = Object.keys(data).filter(function (k) { return /mail/i.test(k); }).map(function (k) { return data[k]; })[0] || "";
-    var payload = Object.assign({ _subject: subject, _template: "table", _replyto: replyTo, _captcha: "false", page: location.href }, data);
-    if (replyTo) { payload.email = replyTo; payload._autoresponse = autoresponse(form); }
+    if (!api && !endpoint) return fallback(form, subject, data);
     var button = form.querySelector(".gform_button");
     if (button) button.disabled = true;
-    fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
-      // FormSubmit answers 200 with success "false" while the address is not activated yet: then the
-      // request did not reach anyone, so fall back to the visitor's e-mail app instead of saying thanks.
-      .then(function (j) { if (j && String(j.success) === "false") throw new Error(j.message || "not sent"); })
-      .then(function () { message(form, "<h3>Thank you</h3><p>We have received your request and will get back to you personally as soon as possible. A confirmation is on its way to your inbox. Want to add something? E-mail <a href=\"mailto:" + email + "\">" + email + "</a>.</p>"); })
+    sendOwn(form, data)
+      .catch(function () { return sendFormSubmit(form, subject, data); })
+      .then(function () { thanks(form); })
+      // 3. Last resort: the visitor's own e-mail app with the filled-in request.
       .catch(function () { if (button) button.disabled = false; fallback(form, subject, data); });
   }
 
