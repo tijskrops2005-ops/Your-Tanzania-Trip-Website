@@ -70,7 +70,7 @@ const gtagSnippet = `<!-- Google tag (gtag.js) -->
 
   gtag('config', '${ga4}');
 </script>`;
-const formsConfig = JSON.stringify({ api: tokens.forms?.api || '', endpoint: tokens.forms?.endpoint || '', email: tokens.company.email, whatsapp: tokens.company.whatsapp, whatsappUrl: whatsappUrl(tokens) });
+const formsConfig = JSON.stringify({ endpoint: tokens.forms?.endpoint || '', email: tokens.company.email, whatsapp: tokens.company.whatsapp, whatsappUrl: whatsappUrl(tokens) });
 ---
 <!doctype html>
 <html lang={lang === 'en' ? 'en-US' : lang}>

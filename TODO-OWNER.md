@@ -8,16 +8,6 @@ Status: 2026-10-27. Everything the site needs is filled in; there are no placeho
 - [ ] **Make sure bookings@yourtanzaniatrip.com receives mail** (mailbox or forwarding at your domain host). The first form submission after the push sends a FormSubmit activation e-mail there; click it once.
 - [ ] **www or not (Vercel, one click).** Vercel serves `www.yourtanzaniatrip.com` as the main address while the pages declare `https://yourtanzaniatrip.com` as canonical. In Vercel → Domains → Edit `www.yourtanzaniatrip.com` → redirect to `yourtanzaniatrip.com` (308). Or say so and I switch the canonical to www instead.
 
-## Form e-mails from our own address (2026-12-07): three steps for you
-
-The forms now try our own delivery first (`api/trip-request.js`). Per request the customer gets a confirmation from bookings@ with a summary of what they filled in, and we get the same e-mail with the customer as reply address: press Reply and you write to the customer, on top of the e-mail they already have. A separate "[Intern]" e-mail holds the source page and delivery status for our own administration. Until the steps below are done, everything keeps arriving through FormSubmit as before.
-
-- [ ] **Resend account:** sign up at resend.com (free plan), add the domain `yourtanzaniatrip.com` and copy the DNS records it shows to the domain host. Wait until Resend shows the domain as verified.
-- [ ] **API key:** in Resend → API Keys, create a key with "Sending access".
-- [ ] **Vercel:** Settings → Environment Variables → add `RESEND_API_KEY` with that key (Production), then redeploy. Optional: `MAIL_TO` if requests should arrive somewhere other than bookings@.
-
-After that, send one test request through Plan my Trip and check that three e-mails arrive (two at bookings@, one at the address you filled in).
-
 ## Keep up to date (every few months)
 
 - [ ] **Tripadvisor score** of Kilimanjaro Nature Tours: `partner.tripadvisor` (score, count, awards, checkedOn) in `docs/brand-tokens.json`. Shown in the header, footer, home page, reviews page and `/our-partner/` with the date it was checked.

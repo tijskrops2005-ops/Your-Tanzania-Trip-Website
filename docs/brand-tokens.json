@@ -428,8 +428,6 @@
   ],
   "forms": {
     "_note": "Form delivery for the static site (public/assets/js/forms.js). FormSubmit sends every submission to the company e-mail; the first submission triggers a one-time activation e-mail that must be confirmed. Activated by the owner on 2026-11-23; requests arrive at bookings@.",
-    "_apiNote": "Since 2026-12-07 the forms first post to our own delivery (api/trip-request.js, Resend, needs RESEND_API_KEY in Vercel): the customer gets a confirmation with their request from bookings@ and we get the same e-mail with the customer as reply address. FormSubmit below stays as fallback.",
-    "api": "/api/trip-request",
     "endpoint": "https://formsubmit.co/ajax/bookings@yourtanzaniatrip.com"
   },
   "story": {
